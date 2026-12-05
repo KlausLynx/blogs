@@ -429,7 +429,7 @@ body.auth {
 .blog-body img {
     display: block;
     width: 100%;
-    max-width: 180px;
+    height: 400px;
     aspect-ratio: 3 / 4;
     object-fit: cover;
     border-radius: var(--radius-sm);
@@ -642,7 +642,7 @@ input[type="file"]::file-selector-button:hover { filter: brightness(.95); }
     .topbar-hero .filter-bar { grid-template-columns: 1fr; }
     .topbar-hero { grid-template-columns: 1fr; text-align: center; }
     .topbar-tall .topbar-inner { justify-content: center; }
-    .blog-body img { max-width: 160px; }
+    .blog-body img { max-width: 100%; }
 
     .add-group { width: 100%; }
     .add-group .btn { flex: 1 1 0; padding-inline: 10px; }
@@ -695,7 +695,7 @@ input[type="file"]::file-selector-button:hover { filter: brightness(.95); }
     white-space: pre-line;
 }
 
-.post .blog-body img { max-width: 180px; margin: 6px 0; }
+.post .blog-body img { max-width: 100%; margin: 6px 0; }
 
 /* ---------- Blog cards, built in home.js and dashboard.js ---------- */
 /* Card = optional cover image on top + padded content underneath */
