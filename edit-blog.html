@@ -34,11 +34,36 @@
             <input type="text" id="title" placeholder="Blog title" autocomplete="off" />
 
             <div class="editor-meta">
-                <select id="category">
-                    <option value="Technology">Technology</option>
-                    <option value="Travel">Travel</option>
-                    <option value="Lifestyle">Lifestyle</option>
-                    <option value="Education">Education</option>
+                <select id="categoryFilter">
+                    <option value="">All categories</option>
+
+                    <optgroup label="Economics">
+                        <option value="Macroeconomics">Macroeconomics</option>
+                        <option value="Monetary Policy">Monetary Policy</option>
+                        <option value="Fiscal Policy">Fiscal Policy</option>
+                        <option value="Inflation & Prices">Inflation &amp; Prices</option>
+                        <option value="Markets & Investing">Markets &amp; Investing</option>
+                        <option value="Development Economics">Development Economics</option>
+                        <option value="Africa & Nigeria">Africa &amp; Nigeria</option>
+                    </optgroup>
+
+                    <optgroup label="Geoeconomics">
+                        <option value="Trade & Tariffs">Trade &amp; Tariffs</option>
+                        <option value="Energy & Commodities">Energy &amp; Commodities</option>
+                        <option value="Sanctions & Export Controls">Sanctions &amp; Export Controls</option>
+                        <option value="Supply Chains">Supply Chains</option>
+                        <option value="Currencies & Reserves">Currencies &amp; Reserves</option>
+                        <option value="Debt & Global Finance">Debt &amp; Global Finance</option>
+                    </optgroup>
+
+                    <optgroup label="Geopolitics">
+                        <option value="Conflict & Security">Conflict &amp; Security</option>
+                        <option value="Great Power Rivalry">Great Power Rivalry</option>
+                        <option value="Middle East">Middle East</option>
+                        <option value="Elections & Politics">Elections &amp; Politics</option>
+                        <option value="Regional Blocs & Alliances">Regional Blocs &amp; Alliances</option>
+                    </optgroup>
+
                     <option value="Other">Other</option>
                 </select>
             </div>
@@ -165,7 +190,7 @@
                 if (!response.ok) throw new Error(blog.message)
 
                 document.getElementById('title').value = blog.title
-                document.getElementById('category').value = blog.category
+                document.getElementById('categoryFilter').value = blog.category
                 blog.blocks.forEach((block) => addBlock(block.type, block.value))
             } catch (err) {
                 alert(err.message)
@@ -185,7 +210,7 @@
             e.preventDefault()
 
             const title = document.getElementById('title').value.trim()
-            const category = document.getElementById('category').value
+            const category = document.getElementById('categoryFilter').value;
 
             const blocks = [...blocksDiv.children]
                 .map((div) => ({
@@ -205,6 +230,7 @@
 
             const data = await response.json()
             alert(data.message)
+            console.log('PUT response:', data)
 
             if (response.ok) window.location.href = './dashboard.html'
         })

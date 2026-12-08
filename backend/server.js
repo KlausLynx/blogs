@@ -27,7 +27,7 @@ cloudinary.config({
 
 const PORT = process.env.PORT || 3000
 
-app.listen(PORT, '0.0.0.0', () => {
+app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
 
@@ -251,6 +251,7 @@ app.get('/blogs/:id', async (req, res) => {
 })
 
 app.put('/blogs/:id', auth, async (req, res) => {
+    console.log('PUT route hit', req.params.id)
     try {
         if (!mongoose.isValidObjectId(req.params.id)) {
             return res.status(400).json({ message: 'Invalid blog id' })
